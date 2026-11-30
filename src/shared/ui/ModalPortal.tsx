@@ -11,8 +11,6 @@ export default function ModalPortal({
 
   if (!mounted) return null;
 
-  return createPortal(
-    children,
-    document.getElementById('modal-root') as HTMLElement
-  );
+  // #modal-root를 두는 layout이 없어서 body로 (없는 요소를 넘기면 "Target container is not a DOM element"로 깨짐)
+  return createPortal(children, document.getElementById('modal-root') ?? document.body);
 }
