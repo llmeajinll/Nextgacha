@@ -20,9 +20,9 @@ function split(address = ''): Draft {
   return { zip: m[1], road: m[2], detail: m[3] ?? '', noDetail: !m[3] };
 }
 
-// 배송지 보기 ↔ 그 자리에서 고치기 (디자인 캔버스 MyCart). children은 제목과 주소 사이 장식(트럭 길)
+// 배송지 보기 ↔ 그 자리에서 고치기 (디자인 캔버스 MyCart · 주문 확인 영수증). children은 제목과 주소 사이 장식(트럭 길)
 // 저장하면 루트에 data-run이 잠깐 붙는다 → 장식 쪽 css가 트럭을 달리게 할 수 있음
-export default function AddressEditor({ children }: { children?: React.ReactNode }) {
+export default function AddressEditor({ children, title = '배송지' }: { children?: React.ReactNode; title?: React.ReactNode }) {
   const queryClient = useAtomValue(queryClientAtom);
   const { data: user } = useAtomValue(userInfoAtom);
   const { openModal } = useModal();
@@ -71,7 +71,7 @@ export default function AddressEditor({ children }: { children?: React.ReactNode
   return (
     <div className={s.root} data-run={run || undefined}>
       <div className={s.head}>
-        <span className={s.title}>배송지</span>
+        <span className={s.title}>{title}</span>
         {!draft && (
           <button
             type='button'

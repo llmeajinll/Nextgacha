@@ -20,3 +20,6 @@ export const webOnly = style({ '@media': { [mobile]: { display: 'none' } } });
 
 // 아래 탭 바(고정)에 본문이 가리지 않게
 export const fluidMain = style({ '@media': { [mobile]: { paddingBottom: 'calc(64px + env(safe-area-inset-bottom, 0px))' } } });
+
+// ponytail: 상품 상세 모바일 구매 바 높이를 고정값으로 잡음(담은 칩 줄까지 약 230px). 바 구성이 바뀌면 같이 고치기
+export const fluidMainBuy = style({ '@media': { [mobile]: { paddingBottom: 'calc(240px + env(safe-area-inset-bottom, 0px))' } } });

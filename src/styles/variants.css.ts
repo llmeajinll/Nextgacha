@@ -1,5 +1,6 @@
 import { globalStyle, style, styleVariants } from '@vanilla-extract/css';
 import { vars } from '@/styles/theme.css';
+import { fluid, mobile } from '@/styles/fluid';
 // import {
 //   rangeWidth,
 //   rangeHeight,
@@ -176,6 +177,15 @@ export const labelVariant = styleVariants({
     lineHeight: '120%',
     fontFamily: 'silkscreen',
   },
+  // 상품 상세 정보 칸 (LINEUP · MAKER …): 영문 픽셀 라벨
+  spec: {
+    flex: '0 0 72px',
+    fontFamily: 'silkscreen',
+    fontSize: 11,
+    lineHeight: 1,
+    color: vars.color.blue1,
+    '@media': { [mobile]: { flexBasis: 64, fontSize: fluid(10) } },
+  },
 });
 
 export const contentVariant = styleVariants({
@@ -191,6 +201,11 @@ export const contentVariant = styleVariants({
     letterSpacing: '-1px',
     lineHeight: '120%',
     fontFamily: 'silkscreen',
+  },
+  spec: {
+    fontSize: 13,
+    fontWeight: 500,
+    '@media': { [mobile]: { fontSize: fluid(12) } },
   },
 });
 
@@ -223,10 +238,9 @@ export const categoryVariant = styleVariants({
 // =========== ReactSlick 변수 ===========
 
 export const reactSlickVariant = styleVariants({
+  // 상품 상세 자판기 진열창 (모양은 reactSlick.css.ts의 glass)
   small: {
-    width: '450px',
-    height: '450px',
-    border: `1px solid ${vars.color.gray1}`,
+    width: '100%',
   },
   banner: {
     width: '1312px',
@@ -234,20 +248,6 @@ export const reactSlickVariant = styleVariants({
     borderBottom: `2px solid ${vars.color.gray1}`,
     borderLeft: `1px solid ${vars.color.gray1}`,
     borderRight: `1px solid ${vars.color.gray1}`,
-  },
-});
-
-// =========== TicketContainer 변수 ===========
-
-export const ticketContainerVariant = styleVariants({
-  detail: {
-    width: '960px',
-    maxWidth: '960px',
-    marginBottom: '30px',
-  },
-  none: {
-    width: '1140px',
-    maxWidth: '1070px',
   },
 });
 

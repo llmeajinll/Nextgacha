@@ -19,7 +19,8 @@ const TABS = [
   { label: 'MYPAGE', href: '/mypage/cart', Icon: User, on: (p: string) => p.startsWith('/mypage') },
 ];
 
-export default function MobileNav() {
+// tabs=false: 아래 탭 바를 숨긴다 (상품 상세는 그 자리에 구매 바)
+export default function MobileNav({ tabs = true }: { tabs?: boolean }) {
   const pathname = usePathname();
   return (
     <>
@@ -31,14 +32,16 @@ export default function MobileNav() {
           <NotificationBell />
         </div>
       </header>
-      <nav aria-label='쇼핑몰 메뉴' className={bottomBar}>
-        {TABS.map(({ label, href, Icon, on }) => (
-          <Link key={label} href={href} className={tabLink} aria-current={on(pathname) ? 'page' : undefined}>
-            <Icon width={24} height={24} aria-hidden />
-            {label}
-          </Link>
-        ))}
-      </nav>
+      {tabs && (
+        <nav aria-label='쇼핑몰 메뉴' className={bottomBar}>
+          {TABS.map(({ label, href, Icon, on }) => (
+            <Link key={label} href={href} className={tabLink} aria-current={on(pathname) ? 'page' : undefined}>
+              <Icon width={24} height={24} aria-hidden />
+              {label}
+            </Link>
+          ))}
+        </nav>
+      )}
     </>
   );
 }

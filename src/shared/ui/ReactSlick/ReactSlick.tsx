@@ -8,7 +8,7 @@ import 'slick-carousel/slick/slick-theme.css';
 
 import { reactSlickVariant } from '@/styles/variants.css';
 
-import { lever, handle, dot, slices, rotateVar } from './reactSlick.css';
+import { lever, handle, dot, slices, rotateVar, glass } from './reactSlick.css';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 
 type Preset = keyof typeof reactSlickVariant;
@@ -45,6 +45,8 @@ export default function ReactSlick({ image, preset }: PropsType) {
 
   let settings = {
     dots: true,
+    // 진열창(small)은 화살표 없이 아래 점으로만 넘긴다
+    arrows: preset === 'banner',
     infinite: true,
     speed: 500,
     slidesToShow: 1,
@@ -70,7 +72,7 @@ export default function ReactSlick({ image, preset }: PropsType) {
   }
 
   return (
-    <div className={`${reactSlickVariant[preset ?? 'small']}`}>
+    <div className={`${reactSlickVariant[preset ?? 'small']} ${preset === 'banner' ? '' : glass}`}>
       <Slider {...settings} ref={sliderRef}>
         {image?.map((val, idx) => {
           const url = isStringArray ? (val as string) : (val as Slide).url;
@@ -87,6 +89,8 @@ export default function ReactSlick({ image, preset }: PropsType) {
                 height={sizeSettings.height}
                 src={String(url)}
                 alt='main'
+                // small은 진열창 폭(웹 약 520px, 모바일 화면 폭)에 맞춰 늘고 준다
+                sizes={preset === 'banner' ? undefined : '(max-width: 1023px) 100vw, 520px'}
                 // 메인 배너 첫 장은 LCP 후보 → lazy 대신 preload
                 priority={preset === 'banner' && idx === 0}
               />

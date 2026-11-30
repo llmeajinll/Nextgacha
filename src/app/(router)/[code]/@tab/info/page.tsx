@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { findProductDetail } from '@/entities/product/lib/findProductDetail';
-import { detailText, detailImage } from './page.css';
+import { detailText, detailImage, notice, noticeKey } from './page.css';
 
 export default async function InfoTab({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
@@ -15,7 +15,7 @@ export default async function InfoTab({ params }: { params: Promise<{ code: stri
               {b.text}
             </p>
           ) : (
-            <Image key={i} src={b.url} alt='' width={958} height={958} sizes='958px' className={detailImage} />
+            <Image key={i} src={b.url} alt='' width={958} height={958} sizes='(max-width: 1023px) 100vw, 958px' className={detailImage} />
           ),
         )
       ) : (
@@ -25,9 +25,13 @@ export default async function InfoTab({ params }: { params: Promise<{ code: stri
           alt='Info image'
           width={958}
           height={960}
+          sizes='(max-width: 1023px) 100vw, 958px'
+          className={detailImage}
         />
       )}
-      <div>한 캐릭터 당 최대 5개까지 장바구니에 담을 수 있습니다.</div>
+      <p className={notice}>
+        <span className={noticeKey}>NOTICE</span>한 캐릭터 당 최대 5개까지 장바구니에 담을 수 있습니다.
+      </p>
     </div>
   );
 }

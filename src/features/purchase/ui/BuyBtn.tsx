@@ -3,10 +3,8 @@
 import React, { useState } from 'react';
 import { Btn } from '@/shared/ui';
 import { useCallback } from 'react';
-import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
-import { v4 as uuidv4 } from 'uuid';
-import { useAtom, useAtomValue } from 'jotai';
-import { userInfoAtom } from '@/entities/user/model/store';
+import { useAtomValue } from 'jotai';
+import usePayment from '../model/usePayment';
 import { useModal } from '@/shared/hooks';
 import { useDaumPostcodePopup, type Address } from 'react-daum-postcode';
 import { queryClientAtom } from 'jotai-tanstack-query';
@@ -55,7 +53,7 @@ export default function BuyBtn({
   // [검색]으로 찾은 기본 주소. 저장된 주소엔 이미 상세 주소가 붙어 있어 거기에 덧붙이면 안 됨
   const [searchedAddress, setSearchedAddress] = useState('');
 
-  const [{ data, isPending, isError }] = useAtom(userInfoAtom);
+  const { pay, user: data, isPending } = usePayment();
   const { firstRoute } = useSplitRoute();
   const { openModal } = useModal();
 
@@ -109,81 +107,9 @@ export default function BuyBtn({
     });
   };
 
-  const onClickPayment = async (e: React.MouseEvent<HTMLButtonElement>) => {
+  const onClickPayment = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-
-    if (data === undefined) {
-      alert('로그인 후 구매할 수 있습니다.');
-      return;
-    }
-
-    if (props.price === 0) {
-      alert('담은 제품이 없습니다.');
-      return;
-    }
-
-    if (props.list.some((val) => val.num === null)) {
-      alert('빈값이 들어있습니다.');
-      return;
-    }
-
-    if (data?.address === '') {
-      alert('배송지를 입력해주세요.');
-      return;
-    }
-
-    const orderId = `order_${Date.now()}`;
-    const customerKey = uuidv4();
-    const result = await fetch('/api/postCheckStock', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ list: props?.list }),
-    })
-      .then((res) => {
-        return res.json();
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-
-    if (result?.ok !== true) {
-      window.alert(result?.message ?? '재고 확인에 실패했습니다.');
-      return;
-    } else {
-      localStorage.setItem('pending_order_items', JSON.stringify(props.list));
-      localStorage.setItem('address', JSON.stringify(data?.address));
-      localStorage.setItem('used_point', JSON.stringify(props.usedPoint));
-    }
-
-    const tossPayments = await loadTossPayments(
-      // 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm'
-      process.env.NEXT_PUBLIC_TOSSPAYMENTS_CLIENT_KEY || '',
-    );
-    const payment = tossPayments.payment({
-      customerKey: customerKey,
-    });
-    await payment
-      .requestPayment({
-        method: 'CARD',
-
-        amount: {
-          currency: 'KRW',
-          value: props.price,
-        },
-        orderId: orderId,
-        orderName: 'NextGacha 결재',
-        successUrl: `${window.location.origin}/success`,
-        failUrl: `${window.location.origin}/fail`,
-        // windowTarget: 'popup',
-        card: {
-          useCardPoint: false,
-          useAppCardOnly: false, // 앱카드 전용 결제를 끄면 일반 선택창이 뜹니다
-        },
-      })
-      .catch((err) => {
-        console.error('err : ', err);
-        // alert('결재 취소');
-      });
+    pay(props);
   };
   //   [props, userInfo, openModal]
   // );
@@ -222,7 +148,7 @@ export default function BuyBtn({
           onMouseLeave={() => setIsHover(false)}
         >
           <div className={tooltipBox}>
-            {data === undefined ? (
+            {!data?.email ? (
               <span>로그인 후 구매할 수 있습니다!</span>
             ) : (
               <div className={centerFit}>

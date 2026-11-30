@@ -19,3 +19,5 @@ export { default as CountTab } from './CountTab/CountTab';
 export { default as Drawer } from './Drawer/Drawer';
 export { default as Chip } from './Chip/Chip';
 export { default as PageHeader } from './PageHeader/PageHeader';
+export { CapsuleIcon, CapsuleGauge, CapsuleDot } from './Capsule/Capsule';
+export { default as Toast } from './Toast/Toast';

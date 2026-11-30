@@ -1,90 +1,86 @@
+import { keyframes, style } from '@vanilla-extract/css';
 import { vars } from '@/styles/theme.css';
-import { style } from '@vanilla-extract/css';
 
-export const ticketContainer = style({
-  display: 'flex',
-  boxSizing: 'border-box',
-  position: 'relative',
-  width: '320px',
-  minWidth: '320px',
-  height: '130px',
-  backgroundImage: "url('/images/ticket.png')",
-  backgroundSize: 'cover',
-  backgroundPosition: 'center',
-  padding: '12px 24px 12px 25px',
-  // flexDirection: 'column',
-  justifyContent: 'space-between',
+const { color, slate } = vars;
+const pixel = 'silkscreen';
 
-  selectors: {
-    '&:not(:first-child)': {
-      marginLeft: '-1px',
-    },
-  },
+// 새로 고른 캐릭터 티켓이 배출구에서 밀려 나온다
+const print = keyframes({
+  '0%': { transform: 'translateX(-318px)' },
+  '70%': { transform: 'translateX(6px)' },
+  '100%': { transform: 'translateX(0)' },
 });
 
-export const contentContainer = style({
+export const ticket = style({
+  position: 'relative',
+  flex: '0 0 320px',
+  height: 128,
+  scrollSnapAlign: 'start',
+  animation: `${print} .7s cubic-bezier(.22,1,.36,1) both`,
+  selectors: { '& + &': { marginLeft: -2 } },
+  '@media': { '(prefers-reduced-motion: reduce)': { animation: 'none' } },
+});
+
+export const shape = style({ position: 'absolute', inset: 0, overflow: 'visible' });
+export const shapeFill = style({ fill: color.blueLight, stroke: color.blue0, strokeWidth: 2 });
+export const shapeCut = style({ stroke: color.blue1, strokeWidth: 2, strokeDasharray: '4 4' });
+
+export const face = style({
+  position: 'absolute',
+  left: 16,
+  top: 14,
+  width: 204,
+  height: 100,
+  boxSizing: 'border-box',
+  padding: '10px 12px',
+  backgroundColor: 'white',
+  overflow: 'hidden',
   display: 'flex',
   flexDirection: 'column',
-  boxSizing: 'border-box',
-  width: '202px',
-  height: '108px',
-  padding: '12px 8px',
 });
 
-export const character = style({
+export const watermark = style({
+  position: 'absolute',
+  right: -6,
+  top: 34,
+  transform: 'rotate(-14deg)',
+  fontFamily: pixel,
+  fontSize: 22,
+  letterSpacing: 1,
+  color: color.blueBg,
+  pointerEvents: 'none',
   whiteSpace: 'nowrap',
-  width: '100%',
-  height: '26px',
-  fontSize: '20px',
-  color: vars.color.black2,
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
 });
 
-export const title = style({
-  whiteSpace: 'nowrap',
-  width: '100%',
-  fontSize: '15px',
-  color: vars.color.black1,
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
+export const name = style({
+  position: 'relative',
+  display: 'flex',
+  alignItems: 'center',
+  gap: 6,
+  fontSize: 16,
+  fontWeight: 600,
+  letterSpacing: -0.4,
+  lineHeight: '135%',
+  color: slate[800],
 });
 
-export const countNumber = style({
-  width: '30px',
-  height: '30px',
-  fontFamily: 'silkscreen',
-  fontSize: '24px',
-  lineHeight: '30px',
-  textAlign: 'center',
+const ellipsis = { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } as const;
+export const nameText = style(ellipsis);
+export const sub = style({ position: 'relative', fontSize: 12, color: slate[600], ...ellipsis });
+
+export const priceRow = style({ position: 'relative', marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' });
+export const price = style({ fontFamily: pixel, fontSize: 14, color: slate[700] });
+export const remove = style({ width: 28, height: 28, alignItems: 'center', justifyContent: 'center' });
+
+export const stepper = style({ position: 'absolute', left: 254, top: 16, display: 'flex', flexDirection: 'column', alignItems: 'center' });
+export const count = style({
+  width: 36,
+  height: 30,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
   backgroundColor: 'white',
-});
-
-export const deleteBtn = style({
-  display: 'inline-flex',
-  padding: 0,
-  border: 'none',
-  background: 'none',
-  cursor: 'pointer',
-  color: vars.color.blue1,
-});
-
-export const priceStyle = style({
-  color: vars.color.black1,
-  fontFamily: 'silkscreen',
-});
-
-export const priceRow = style({
-  marginTop: '15px',
-});
-
-export const countRow = style({
-  marginTop: '8px',
-});
-
-export const strikePrice = style({
-  fontSize: '12px',
-  color: 'lightgray',
-  textDecoration: 'line-through',
-  marginRight: '4px',
+  fontFamily: pixel,
+  fontSize: 18,
+  color: slate[800],
 });

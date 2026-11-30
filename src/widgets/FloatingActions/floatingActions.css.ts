@@ -23,6 +23,8 @@ export const lift = styleVariants({
   none: {},
   nav: { '@media': { [mobile]: { bottom: `calc(65px + 16px + ${safe})` } } },
   navPay: { '@media': { [mobile]: { bottom: `calc(65px + 70px + 16px + ${safe})` } } },
+  // 상품 상세 구매 바(약 230px, 탭 바 없음)
+  buy: { '@media': { [mobile]: { bottom: `calc(240px + 16px + ${safe})` } } },
 });
 
 const floating = {

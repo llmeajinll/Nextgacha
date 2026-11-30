@@ -4,8 +4,9 @@ import { tempCartAtom } from './store';
 import type { SimpleCart } from './types';
 import { userInfoAtom } from '@/entities/user/model/store';
 import { ProductProps } from '@/entities/product/model/types';
-import { useModal } from '@/shared/hooks';
+import { useModal, useToast } from '@/shared/hooks';
 import { useQuery } from '@tanstack/react-query';
+import { capsuleState, pickNotice } from '../lib/capsuleState';
 
 // const fetcher = (url: string) =>
 //   fetch(url, { credentials: 'include' }).then(async (res) => {
@@ -20,10 +21,10 @@ import { useQuery } from '@tanstack/react-query';
 //       return [];
 //     }
 //   });
-const MAX_LIMIT = 5;
 export default function useTempCart(num: number | string) {
   // const
   const { openModal, closeModal } = useModal();
+  const { showToast } = useToast();
   const [tempCart, setTempCart] = useAtom(tempCartAtom);
   const [{ data: userData, isPending, error }] = useAtom(userInfoAtom);
   // const [tempCart, setTempCart] = useState<{ num: number; list: any[] }>();
@@ -73,21 +74,17 @@ export default function useTempCart(num: number | string) {
   const { cart, stock, keep } = data ?? { cart: [], stock: { list: [] }, keep: [] };
 
   const increase = ({ name }: { name: string }) => {
-    if (userData === undefined) {
-      alert('로그인 후 장바구니를 담을 수 있습니다.');
+    // 로그인 전에도 /api/getUser는 빈 사용자(email '')를 돌려주므로 email로 판단한다
+    if (!userData?.email) {
+      showToast('로그인 후 장바구니에 담을 수 있어요.', { tone: 'block' });
       return;
     }
     if (!isValidNum) return;
-    const tempCount =
-      tempCart?.product?.find((v) => v.name === name)?.count ?? 0;
-    const cartCount = cart.find((v) => v.name === name)?.count ?? 0;
-    const keepCount = keep.find((v) => v.name === name)?.count ?? 0;
-    const stockCount = stock.list.find((v) => v.name === name)?.count ?? 0;
-
-    const owned = cartCount + keepCount + tempCount;
-    const baseCap = Math.min(MAX_LIMIT, stockCount);
-    const effectiveCap = owned >= MAX_LIMIT ? MAX_LIMIT : baseCap;
-    const ableGet = owned < effectiveCap;
+    const st = capsuleState(name, { cart, keep, stock: stock.list, temp: tempCart?.product ?? [] });
+    // 이번에 다 차면 노란 토스트, 이미 다 찼으면 분홍 토스트 (디자인 "Toast 정리")
+    const notice = pickNotice(name, st);
+    if (notice) showToast(notice.message, { tone: notice.tone });
+    const ableGet = st.left > 0;
 
     if (ableGet === true) {
       // setTempCart;
@@ -112,10 +109,6 @@ export default function useTempCart(num: number | string) {
           product: [...current.product, { name, count: 1 }],
         };
       });
-    } else {
-      openModal(
-        `더 담울 수 없습니다. (장바구니 : ${cartCount}개, 배송중: ${keepCount}, 재고: ${stockCount})`,
-      );
     }
   };
 

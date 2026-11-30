@@ -9,6 +9,7 @@ import SiteFrame from './SiteFrame';
 import GoogleAnalytics from './GoogleAnalytics';
 import { Analytics } from '@vercel/analytics/next';
 import AlertModal from '@/shared/ui/AlertModal';
+import Toast from '@/shared/ui/Toast/Toast';
 import QueryProvider from '@/shared/api/QueryProviders';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
@@ -39,6 +40,7 @@ export default function RootLayout({
             <ReactQueryDevtools initialIsOpen={false} />
             <div className={relativeWrap}>
               <AlertModal />
+              <Toast />
               {/* useSearchParams를 쓰는 클라이언트 컴포넌트(Header의 검색, 결제/검색 페이지 등)는 Suspense 경계가 필요.
                   본문의 경계는 SiteFrame이 푸터와 함께 감싼다 */}
               <SiteFrame
