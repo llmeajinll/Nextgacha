@@ -73,7 +73,7 @@ export default function useTempCart(num: number | string) {
   const { cart, stock, keep } = data ?? { cart: [], stock: { list: [] }, keep: [] };
 
   const increase = ({ name }: { name: string }) => {
-    if (userData === undefined) {
+    if (!userData) {
       alert('로그인 후 장바구니를 담을 수 있습니다.');
       return;
     }
@@ -114,7 +114,7 @@ export default function useTempCart(num: number | string) {
       });
     } else {
       openModal(
-        `더 담울 수 없습니다. (장바구니 : ${cartCount}개, 배송중: ${keepCount}, 재고: ${stockCount})`,
+        `더 담을 수 없습니다. (장바구니 : ${cartCount}개, 배송중: ${keepCount}, 재고: ${stockCount})`,
       );
     }
   };

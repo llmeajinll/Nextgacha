@@ -112,7 +112,7 @@ export default function BuyBtn({
   const onClickPayment = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
 
-    if (data === undefined) {
+    if (!data) {
       alert('로그인 후 구매할 수 있습니다.');
       return;
     }
@@ -222,7 +222,7 @@ export default function BuyBtn({
           onMouseLeave={() => setIsHover(false)}
         >
           <div className={tooltipBox}>
-            {data === undefined ? (
+            {!data ? (
               <span>로그인 후 구매할 수 있습니다!</span>
             ) : (
               <div className={centerFit}>
